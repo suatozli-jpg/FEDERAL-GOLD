@@ -20,14 +20,14 @@
     "image": "/assets/products/tugrali-kelepce-bilezik.webp",
     "images": [],
     "category": "bracelets",
-    "karat": "24",
-    "weight": "30",
+    "karat": "",
+    "weight": "",
     "price": null,
-    "otomatikFiyat": true,
-    "iscilik": 10000,
+    "otomatikFiyat": false,
+    "iscilik": null,
     "iscilikTipi": "tl",
-    "isNew": true,
-    "visible": true
+    "isNew": false,
+    "visible": false
   },
   {
     "name": "Fiyonk Kolye Seti",
