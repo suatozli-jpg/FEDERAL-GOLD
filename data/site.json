@@ -106,7 +106,9 @@
     "kapalicarsi": "/assets/store-kapalicarsi.webp",
     "kapalicarsiGaleri": [],
     "semdinli": "/assets/store-semdinli.webp",
-    "semdinliGaleri": [],
+    "semdinliGaleri": [
+      "/assets/img-4159.webp"
+    ],
     "van": "/assets/store-van.webp",
     "vanGaleri": [],
     "magaza": [
