@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Federal Gold",
+    "slug": "federal-gold",
+    "scheme": "federalgold",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0b0a09",
+    "ios": {
+      "bundleIdentifier": "org.federalgold.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "tr",
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": {
+      "package": "org.federalgold.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive.png",
+        "backgroundColor": "#0b0a09"
+      }
+    },
+    "web": {
+      "favicon": "./assets/brand/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "locales": {
+      "tr": {},
+      "en": {}
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "expo-font",
+      "expo-image",
+      "expo-background-task",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/splash-icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#0b0a09",
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
