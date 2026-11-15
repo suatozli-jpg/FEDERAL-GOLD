@@ -1,0 +1,52 @@
+# Codemagic: builds the iOS app in app/ on Apple's Macs and sends it to TestFlight / App Store Connect.
+# The App Store Connect API key is added in Codemagic (Team settings → Integrations → Developer Portal)
+# under the name "Federal Gold"; it is never stored in this repository.
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    max_build_duration: 90
+    instance_type: mac_mini_m2
+    triggering:
+      events: []        # started by hand from Codemagic, not on every save in the panel
+    integrations:
+      app_store_connect: Federal Gold
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: org.federalgold.app
+      vars:
+        APP_DIR: app
+        XCODE_WORKSPACE: FederalGold.xcworkspace
+        XCODE_SCHEME: FederalGold
+        BUNDLE_ID: org.federalgold.app
+      node: 22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install npm dependencies
+        script: cd "$CM_BUILD_DIR/$APP_DIR" && npm ci
+      - name: Generate the iOS project (Expo prebuild)
+        script: cd "$CM_BUILD_DIR/$APP_DIR" && npx expo prebuild --platform ios --no-install --clean
+      - name: Install CocoaPods dependencies
+        script: cd "$CM_BUILD_DIR/$APP_DIR/ios" && pod install
+      - name: Set up code signing
+        script: |
+          cd "$CM_BUILD_DIR/$APP_DIR/ios"
+          xcode-project use-profiles
+      - name: Increment build number
+        script: |
+          cd "$CM_BUILD_DIR/$APP_DIR/ios"
+          LATEST=$(app-store-connect get-latest-testflight-build-number --bundle-id-identifier "$BUNDLE_ID" 2>/dev/null || echo 0)
+          agvtool new-version -all $(( ${LATEST:-0} + 1 ))
+      - name: Build ipa
+        script: |
+          cd "$CM_BUILD_DIR/$APP_DIR/ios"
+          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - app/ios/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
